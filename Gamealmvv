@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Biznes Imperiya</title>
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    margin: 10px;
+    border-radius: 10px;
+    border: none;
+}
+#clickBtn { background: #22c55e; }
+#upgradeBtn { background: #3b82f6; }
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 15px auto;
+    max-width: 300px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💰 Biznes Imperiya</h1>
+
+<div class="card">
+    <h2>Balans: <span id="money">0</span> so‘m</h2>
+    <p>Daromad/sec: <span id="income">1</span></p>
+</div>
+
+<button id="clickBtn">👆 Pul top</button>
+
+<div class="card">
+    <h3>🏪 Do‘kon upgrade</h3>
+    <p>Narxi: <span id="upgradeCost">50</span></p>
+    <button id="upgradeBtn">⬆ Upgrade</button>
+</div>
+
+<script>
+let money = localStorage.getItem("money") ? parseFloat(localStorage.getItem("money")) : 0;
+let income = localStorage.getItem("income") ? parseFloat(localStorage.getItem("income")) : 1;
+let upgradeCost = localStorage.getItem("upgradeCost") ? parseFloat(localStorage.getItem("upgradeCost")) : 50;
+
+const moneyEl = document.getElementById("money");
+const incomeEl = document.getElementById("income");
+const costEl = document.getElementById("upgradeCost");
+
+function updateUI() {
+    moneyEl.textContent = Math.floor(money);
+    incomeEl.textContent = income;
+    costEl.textContent = upgradeCost;
+}
+
+document.getElementById("clickBtn").onclick = () => {
+    money += 1;
+    save();
+    updateUI();
+};
+
+document.getElementById("upgradeBtn").onclick = () => {
+    if (money >= upgradeCost) {
+        money -= upgradeCost;
+        income += 1;
+        upgradeCost = Math.floor(upgradeCost * 1.5);
+        save();
+        updateUI();
+    } else {
+        alert("Pul yetarli emas!");
+    }
+};
+
+setInterval(() => {
+    money += income;
+    save();
+    updateUI();
+}, 1000);
+
+function save() {
+    localStorage.setItem("money", money);
+    localStorage.setItem("income", income);
+    localStorage.setItem("upgradeCost", upgradeCost);
+}
+
+updateUI();
+</script>
+
+</body>
+</html>
